@@ -70,6 +70,39 @@ public class RaspiTemperatureControllerTests
         _fanControllerMock.Received(expectedFanToBeTurnedOff ? 1 : 0).TurnFanOff();
     }
 
+    [TestCase(RegulationMode.Automatic, 39, false)]
+    [TestCase(RegulationMode.Automatic, 39, true)]
+    [TestCase(RegulationMode.Automatic, 40, true)]
+    [TestCase(RegulationMode.Manual, 40, false)]
+    [TestCase(RegulationMode.Manual, 40, true)]
+    [TestCase(RegulationMode.Manual, 29, false)]
+    [TestCase(RegulationMode.Manual, 29, true)]
+    public async Task MaintainFanStateWhenAutomaticSwitchingIsNotRequired(RegulationMode regulationMode, int currentTemperature, bool fanIsRunning)
+    {
+        // Arrange
+        _temperatureProviderMock.GetTemperature().Returns((currentTemperature, "C"));
+        _fanControllerMock.IsFanRunning.Returns(fanIsRunning);
+        _optionsMock.Value.Returns(new AppSettings { RefreshMilliseconds = 1, UpperTemperatureThreshold = 40, LowerTemperatureThreshold = 30 });
+        var testee = CreateTestee();
+        if (regulationMode == RegulationMode.Manual)
+        {
+            testee.SetManualTemperatureRegulation(fanIsRunning);
+        }
+
+        using var cts = new CancellationTokenSource();
+
+        // Act
+        var task = testee.StartTemperatureMeasurementAsync(cts.Token);
+        await cts.CancelAsync();
+        await task;
+
+        // Assert
+        _temperatureProviderMock.Received(1).GetTemperature();
+        _fanControllerMock.DidNotReceive().TurnFanOn();
+        _fanControllerMock.DidNotReceive().TurnFanOff();
+        testee.RegulationMode.Should().Be(regulationMode);
+    }
+
     [Test]
     public async Task DeriveUnitFromMeasuredTemperature()
     {

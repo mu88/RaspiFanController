@@ -13,7 +13,16 @@
       "name": "github.com/mu88/RaspiFanController"
     },
     "ignore-methods": [
-      "Logger.Log*"
+      "Logger.Log*",
+      "LogSetAutomaticMode",
+      "LogSetManualModeTurnedOn",
+      "LogSetManualModeTurnedOff",
+      "LogSetManualModeUnchanged",
+      "LogSetUpperThreshold",
+      "LogCurrentTemperature",
+      "LogTurnedFanOnInAutomaticMode",
+      "LogTurnedFanOffInAutomaticMode",
+      "LogSetLowerThreshold"
     ],
     "mutate": [
       "!**/Program.cs"

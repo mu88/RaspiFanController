@@ -31,8 +31,9 @@ public sealed class AppSettingsTests
         var errors = testee.Validate(new ValidationContext(testee));
 
         // Assert
-        errors.Should().ContainSingle()
-            .Which.MemberNames.Should()
+        var error = errors.Should().ContainSingle().Subject;
+        error.ErrorMessage.Should().Be("LowerTemperatureThreshold must be less than UpperTemperatureThreshold");
+        error.MemberNames.Should()
             .Contain(nameof(AppSettings.LowerTemperatureThreshold))
             .And.Contain(nameof(AppSettings.UpperTemperatureThreshold));
     }
