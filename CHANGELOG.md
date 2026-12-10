@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file. See [versionize](https://github.com/versionize/versionize) for commit guidelines.
 
+<a name="7.0.1"></a>
+## [7.0.1](https://www.github.com/mu88/RaspiFanController/releases/tag/7.0.1) (2026-12-10)
+
+### 🐛 Bug Fixes
+
+* update .NET runtime security patch ([d1a1677](https://www.github.com/mu88/RaspiFanController/commit/d1a1677b86d7af715f392feb397455fc3e323a51))
+* upgrade Stryker and remove the Razor compatibility workaround ([c3ccbf7](https://www.github.com/mu88/RaspiFanController/commit/c3ccbf7ea7a16c717e20b2c26801fba7baba3829))
+
+### ✅ Tests
+
+* cover fan control state combinations ([d8fa525](https://www.github.com/mu88/RaspiFanController/commit/d8fa52550b88e61b090f768b1c8213be525e6a1c))
+
+### 🔧 Chores
+
+* **deps:** update dependency dotnet-sonarscanner to v12.1.0 ([7d986d1](https://www.github.com/mu88/RaspiFanController/commit/7d986d1a9e9463fecc4d54ff92680893ce848693))
+
 <a name="7.0.0"></a>
 ## [7.0.0](https://www.github.com/mu88/RaspiFanController/releases/tag/7.0.0) (2026-11-27)
 
