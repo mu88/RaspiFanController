@@ -2,6 +2,9 @@
 
 All notable changes to this project will be documented in this file. See [versionize](https://github.com/versionize/versionize) for commit guidelines.
 
+<a name="7.0.2"></a>
+## [7.0.2](https://www.github.com/mu88/RaspiFanController/releases/tag/7.0.2) (2026-12-14)
+
 <a name="7.0.1"></a>
 ## [7.0.1](https://www.github.com/mu88/RaspiFanController/releases/tag/7.0.1) (2026-12-10)
 
